@@ -1,0 +1,151 @@
+.pagina-libros {
+    background-image: url("fondo3.png");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    margin: 0;
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+/* --- BOTÓN MINECRAFT --- */
+.boton-minecraft {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    background-color: #c6c6c6;
+    border: 4px solid #373737;
+    font-family: sans-serif;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* --- BUSCADOR --- */
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 40px;
+    padding: 10px 25px;
+    width: 90%;
+    max-width: 700px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin-top: 200px; /* Controla qué tan abajo empieza */
+    margin-bottom: 40px;
+}
+
+.select-box {
+    border-right: 1px solid #ddd;
+    padding-right: 10px;
+    margin-right: 10px;
+}
+
+.search-category {
+    border: none;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+}
+
+.search-input {
+    border: none;
+    background: transparent;
+    padding: 15px;
+    width: 100%;
+    outline: none;
+    font-size: 18px;
+}
+
+.search-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* --- TARJETA DE RESULTADOS --- */
+.results-container {
+    width: 95%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.book-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 20px;
+    width: 100%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-3px);
+}
+
+.card-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.value {
+    font-size: 15px;
+    color: #222;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* --- SECCIÓN EXTRA (ESTRELLAS Y STOCK) --- */
+.card-extra {
+    grid-column: span 5; /* Ocupa todo el ancho */
+    display: none;       /* Oculto por defecto */
+    padding-top: 20px;
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+    gap: 50px;
+}
+
+/* Clase que se activa con JS */
+.book-card.active .card-extra {
+    display: flex;
+}
+
+.extra-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stars { font-size: 18px; letter-spacing: 2px; }
+.stock-status { font-weight: bold; font-size: 16px; }
+.available { color: #2ecc71; }
+.out { color: #e74c3c; }
+
+@media (max-width: 768px) {
+    .book-card { grid-template-columns: 1fr; }
+    .card-extra { grid-column: span 1; flex-direction: column; gap: 15px; }
+}

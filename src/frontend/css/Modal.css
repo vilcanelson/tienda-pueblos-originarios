@@ -1,0 +1,177 @@
+/* Estilos del sistema de modales (reemplaza alert/confirm/prompt nativos) */
+/* Paleta consistente con el resto del sitio: azul #3498db, rojo #e74c3c,
+   tarjetas blancas redondeadas con sombra suave. */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(20, 25, 30, 0.55);
+  backdrop-filter: blur(2px);
+
+  animation: modal-fade-in 0.15s ease-out;
+}
+
+.modal-caja {
+  width: 100%;
+  max-width: 420px;
+
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-sizing: border-box;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+  font-family: Arial, sans-serif;
+
+  animation: modal-pop-in 0.18s ease-out;
+}
+
+.modal-titulo {
+  margin: 0 0 12px 0;
+  color: #2c3e50;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.modal-mensaje {
+  margin: 0 0 18px 0;
+  color: #4a4a4a;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.modal-input {
+  width: 100%;
+  box-sizing: border-box;
+
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+
+  padding: 12px 14px;
+  font-size: 15px;
+
+  outline: none;
+  transition: 0.2s;
+}
+
+.modal-input:focus {
+  border-color: #3498db;
+}
+
+.modal-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.modal-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  font-size: 13px;
+  font-weight: bold;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.modal-campo input {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+
+  padding: 11px 13px;
+  font-size: 15px;
+  font-weight: normal;
+  text-transform: none;
+  color: #2c3e50;
+
+  outline: none;
+  transition: 0.2s;
+}
+
+.modal-campo input:focus {
+  border-color: #3498db;
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.modal-boton {
+  border: none;
+  border-radius: 12px;
+
+  padding: 11px 20px;
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.modal-boton-cancelar {
+  background: #ecf0f1;
+  color: #555;
+}
+
+.modal-boton-cancelar:hover {
+  background: #dfe4e6;
+}
+
+.modal-boton-confirmar {
+  background: #3498db;
+  color: white;
+}
+
+.modal-boton-confirmar:hover {
+  background: #217dbb;
+}
+
+.modal-boton-peligro {
+  background: #e74c3c;
+}
+
+.modal-boton-peligro:hover {
+  background: #c0392b;
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-caja {
+    padding: 22px 20px;
+  }
+}

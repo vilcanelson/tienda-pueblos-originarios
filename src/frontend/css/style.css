@@ -1,0 +1,158 @@
+.Index-Body {
+    background-image: url("fondo2.jpeg");
+   
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+.boton-minecraft {
+    /* Estilo del botón */
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    
+    /* Colores estilo Minecraft */
+    background-color: #c6c6c6; /* Gris claro */
+    border: 4px solid #373737; /* Borde oscuro grueso */
+    
+    /* Tipografía (opcional, busca una fuente pixelada) */
+    font-family: sans-serif;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    text-transform: uppercase;
+    
+    /* Cursor de mano al pasar por encima */
+    cursor: pointer;
+  }
+.contenedor-botones {
+display: flex;             /* Cambiamos de grid a flexbox para alinear en fila */
+  justify-content: center;   /* Centra horizontalmente */
+  align-items: center;       /* Centra verticalmente */
+  gap: 20px;                 /* Crea un espacio entre los botones */
+  height: 100vh;
+}
+/* Estilos para el selector de categorías */
+.select-box {
+  border-right: 1px solid #ccc; /* Línea divisoria suave */
+  padding-right: 10px;
+  margin-right: 10px;
+}
+
+.search-category {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+  color: #555;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 5px;
+}
+
+/* Ajuste opcional: que el contenedor sea un poco más ancho para que quepa todo */
+.search-container {
+  max-width: 700px; /* Lo hice un poco más ancho */
+  background-color: white;
+}
+.results-container {
+  margin-top: 30px;
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Espacio entre tarjetas si decides poner más */
+}
+
+.book-card {
+  background-color: rgba(255, 255, 255, 0.9); /* Blanco con un poco de transparencia */
+  border-radius: 15px;
+  padding: 20px;
+  display: grid;
+  /* Creamos 5 columnas iguales */
+  grid-template-columns: repeat(5, 1fr); 
+  gap: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px); /* Efecto de desenfoque detrás de la tarjeta */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.card-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #666;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.value {
+  font-size: 15px;
+  color: #222;
+  margin: 0;
+  font-weight: 500;
+  word-wrap: break-word; /* Por si el texto es muy largo */
+}
+
+/* Ajuste para celulares: que se vea en lista en lugar de columnas */
+@media (max-width: 600px) {
+  .book-card {
+    grid-template-columns: 1fr;
+  }
+  
+  .results-container {
+    align-items: center;
+  }
+}
+/* Ajuste a la tarjeta para que sepa que tiene contenido abajo */
+.book-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    /* Permitimos que la tarjeta crezca hacia abajo */
+}
+
+/* Contenedor de las dos nuevas divisiones */
+.card-extra {
+    grid-column: span 5; /* Ocupa todo el ancho de la tarjeta */
+    display: none;       /* Oculto por defecto */
+    padding-top: 20px;
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+    justify-content: flex-start;
+    gap: 50px;
+}
+
+.extra-item {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estrellas */
+.stars {
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* Stock en Colores */
+.stock-status {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.available { color: #2ecc71; } /* Verde */
+.out { color: #e74c3c; }       /* Rojo */
+
+/* Clase que activaremos con JavaScript */
+.book-card.active .card-extra {
+    display: flex;
+}
