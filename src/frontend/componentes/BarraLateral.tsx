@@ -81,7 +81,7 @@ export default function BarraLateral({
                   className={seleccionada === null ? "activa" : ""}
                   onClick={() => elegir(null)}
                 >
-                  Todas <span className="conteo">{total}</span>
+                  Todos los libros <span className="conteo">{total}</span>
                 </button>
               </li>
               {categorias.map((c) => (
